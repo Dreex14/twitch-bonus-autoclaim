@@ -1,9 +1,10 @@
 {
   "manifest_version": 3,
   "name": "__MSG_extName__",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "description": "__MSG_extDescription__",
   "default_locale": "en",
+  "minimum_chrome_version": "111",
   "permissions": ["storage", "scripting"],
   "host_permissions": ["https://www.twitch.tv/*"],
   "background": {
@@ -18,7 +19,15 @@
   "content_scripts": [
     {
       "matches": ["https://www.twitch.tv/*"],
-      "js": ["content.js"],
+      "js": [
+        "src/core/settings.js",
+        "src/core/dom.js",
+        "src/modules/autoclaim.js",
+        "src/modules/viewers.js",
+        "src/modules/adblock-bridge.js",
+        "src/content.js"
+      ],
+      "css": ["src/content.css"],
       "run_at": "document_idle"
     }
   ],
@@ -29,6 +38,6 @@
       "32": "icons/icon32.png",
       "48": "icons/icon48.png"
     },
-    "default_popup": "popup.html"
+    "default_popup": "popup/popup.html"
   }
 }

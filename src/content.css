@@ -1,0 +1,23 @@
+/* Contador de espectadores en modo teatro: discreto, sin interferir con el reproductor. */
+#twitchpro-viewers {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.55);
+  font: 600 clamp(11px, 0.9vw + 4px, 14px)/1 var(--font-base, "Inter", Roobert, system-ui, sans-serif);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  user-select: none;
+}
+#twitchpro-viewers[hidden] { display: none; }
+#twitchpro-viewers .tp-icon { display: inline-flex; }
+#twitchpro-viewers svg { display: block; }
+
+/* Avisos del bloqueador (solo si el usuario los oculta desde el popup). */
+html.twitchpro-hide-notices .tas-adblock-overlay { display: none !important; }

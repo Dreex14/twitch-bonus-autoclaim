@@ -1,0 +1,36 @@
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; width: 264px; padding: 14px; font: 13px/1.3 system-ui, "Segoe UI", sans-serif; background: #18181b; color: #efeff1; }
+header { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
+
+h1 { margin: 0; font-size: 15px; font-weight: 700; color: #bf94ff; }
+h1 small { font-size: 11px; font-weight: 500; color: #7d7d87; margin-left: 4px; }
+.tagline { margin: 2px 0 0; font-size: 11px; color: #adadb8; letter-spacing: .02em; }
+
+.toggles { display: flex; flex-direction: column; gap: 2px; }
+.row { display: flex; align-items: center; justify-content: space-between; padding: 7px 8px; border-radius: 6px; cursor: pointer; }
+.row:hover { background: #26262c; }
+.row.sub { padding-left: 20px; font-size: 12px; color: #adadb8; }
+.row input { position: absolute; opacity: 0; pointer-events: none; }
+.row i { position: relative; width: 30px; height: 16px; border-radius: 8px; background: #3a3a44; transition: background .15s; flex: none; }
+.row i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #efeff1; transition: transform .15s; }
+.row input:checked + i { background: #9146ff; }
+.row input:checked + i::after { transform: translateX(14px); }
+.row input:focus-visible + i { outline: 2px solid #bf94ff; outline-offset: 2px; }
+.row.off { opacity: .45; }
+
+.notice { margin: 8px 0 0; padding: 7px 8px; border-radius: 6px; background: #26262c; font-size: 11px; color: #adadb8; display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+.notice[hidden] { display: none; }
+button { font: inherit; font-size: 11px; background: #2f2f35; color: #efeff1; border: 0; padding: 4px 8px; border-radius: 4px; cursor: pointer; }
+button:hover { background: #3a3a44; }
+
+.stats { display: flex; gap: 8px; margin: 12px 0 8px; }
+.stats div { flex: 1; background: #1f1f23; border-radius: 6px; padding: 8px; display: flex; flex-direction: column; gap: 2px; }
+.stats b { font-size: 18px; color: #bf94ff; font-variant-numeric: tabular-nums; }
+.stats span { font-size: 11px; color: #adadb8; }
+
+footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.lock { font-size: 10.5px; color: #7d7d87; white-space: nowrap; }
+.lock::before { content: "🔒 "; font-size: 10px; }
+footer button { background: transparent; color: #7d7d87; padding: 2px 4px; white-space: nowrap; font-size: 10.5px; }
+footer button:hover { background: #26262c; color: #efeff1; }

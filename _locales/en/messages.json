@@ -1,10 +1,47 @@
 {
-  "extName":        { "message": "Twitch Bonus Autoclaim (local)" },
-  "extDescription": { "message": "Automatically claims the channel points bonus chest on Twitch. No telemetry, no network, no extra permissions." },
-  "actionTitle":    { "message": "Twitch Bonus Autoclaim" },
-  "popupTitle":     { "message": "Bonus Autoclaim" },
-  "enabled":        { "message": "Enabled" },
-  "claimedCount":   { "message": "Chests claimed:" },
-  "lastClaim":      { "message": "Last:" },
-  "resetCounter":   { "message": "Reset counter" }
+  "extName": {
+    "message": "Twitch Pro"
+  },
+  "extDescription": {
+    "message": "Less noise. More Twitch. Auto-claims channel points, blocks ads and shows viewers in theatre mode. Local only: no telemetry, no external servers."
+  },
+  "actionTitle": {
+    "message": "Twitch Pro"
+  },
+  "tagline": {
+    "message": "Less noise. More Twitch."
+  },
+  "optAutoclaim": {
+    "message": "Auto-claim points"
+  },
+  "optAdblock": {
+    "message": "Ad blocker"
+  },
+  "optViewers": {
+    "message": "Viewers in theatre mode"
+  },
+  "optHideNotices": {
+    "message": "Hide blocker notices"
+  },
+  "reloadHint": {
+    "message": "Reload Twitch tabs to apply."
+  },
+  "reloadBtn": {
+    "message": "Reload"
+  },
+  "statClaims": {
+    "message": "Chests claimed"
+  },
+  "statAdBreaks": {
+    "message": "Ad breaks detected"
+  },
+  "statAdBreaksHint": {
+    "message": "Ad breaks the blocker detected and handled. It does not prove that no ad reached the screen."
+  },
+  "privacy": {
+    "message": "Local only · no telemetry"
+  },
+  "resetCounters": {
+    "message": "Reset"
+  }
 }

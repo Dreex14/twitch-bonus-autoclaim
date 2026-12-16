@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="../icons/icon48.png" width="32" height="32" alt="">
+    <div>
+      <h1>Twitch Pro <small id="version"></small></h1>
+      <p class="tagline" data-i18n="tagline"></p>
+    </div>
+  </header>
+
+  <section class="toggles">
+    <label class="row"><span data-i18n="optAutoclaim"></span><input type="checkbox" id="enabled"><i></i></label>
+    <label class="row"><span data-i18n="optAdblock"></span><input type="checkbox" id="adblockEnabled"><i></i></label>
+    <label class="row"><span data-i18n="optViewers"></span><input type="checkbox" id="viewersEnabled"><i></i></label>
+    <label class="row sub"><span data-i18n="optHideNotices"></span><input type="checkbox" id="hideNotices"><i></i></label>
+  </section>
+
+  <div id="reload" class="notice" hidden>
+    <span data-i18n="reloadHint"></span>
+    <button id="reloadBtn" data-i18n="reloadBtn"></button>
+  </div>
+
+  <section class="stats">
+    <div><b id="claims">0</b><span data-i18n="statClaims"></span></div>
+    <div id="adStat"><b id="adBreaks">0</b><span data-i18n="statAdBreaks" id="adLabel"></span></div>
+  </section>
+
+  <footer>
+    <span class="lock" data-i18n="privacy"></span>
+    <button id="reset" data-i18n="resetCounters"></button>
+  </footer>
+  <script src="../src/core/settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

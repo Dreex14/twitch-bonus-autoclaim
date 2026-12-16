@@ -1,10 +1,47 @@
 {
-  "extName":        { "message": "Twitch Bonus Autoclaim (local)" },
-  "extDescription": { "message": "Reclama automáticamente el cofre de puntos de canal en Twitch. Sin telemetría, sin red, sin permisos extra." },
-  "actionTitle":    { "message": "Twitch Bonus Autoclaim" },
-  "popupTitle":     { "message": "Bonus Autoclaim" },
-  "enabled":        { "message": "Activado" },
-  "claimedCount":   { "message": "Cofres reclamados:" },
-  "lastClaim":      { "message": "Último:" },
-  "resetCounter":   { "message": "Reiniciar contador" }
+  "extName": {
+    "message": "Twitch Pro"
+  },
+  "extDescription": {
+    "message": "Reclama puntos de canal, bloquea anuncios y muestra los espectadores en modo teatro. Todo local: sin telemetría ni servidores externos."
+  },
+  "actionTitle": {
+    "message": "Twitch Pro"
+  },
+  "tagline": {
+    "message": "Less noise. More Twitch."
+  },
+  "optAutoclaim": {
+    "message": "Reclamar puntos"
+  },
+  "optAdblock": {
+    "message": "Bloqueador de anuncios"
+  },
+  "optViewers": {
+    "message": "Espectadores en modo teatro"
+  },
+  "optHideNotices": {
+    "message": "Ocultar avisos del bloqueador"
+  },
+  "reloadHint": {
+    "message": "Recarga las pestañas de Twitch para aplicarlo."
+  },
+  "reloadBtn": {
+    "message": "Recargar"
+  },
+  "statClaims": {
+    "message": "Cofres reclamados"
+  },
+  "statAdBreaks": {
+    "message": "Pausas detectadas"
+  },
+  "statAdBreaksHint": {
+    "message": "Pausas publicitarias que el bloqueador detectó y gestionó. No garantiza que ningún anuncio llegara a verse."
+  },
+  "privacy": {
+    "message": "Solo local · sin telemetría"
+  },
+  "resetCounters": {
+    "message": "Reiniciar"
+  }
 }
