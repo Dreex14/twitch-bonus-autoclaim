@@ -18,6 +18,3 @@
 #twitchpro-viewers[hidden] { display: none; }
 #twitchpro-viewers .tp-icon { display: inline-flex; }
 #twitchpro-viewers svg { display: block; }
-
-/* Avisos del bloqueador (solo si el usuario los oculta desde el popup). */
-html.twitchpro-hide-notices .tas-adblock-overlay { display: none !important; }

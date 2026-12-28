@@ -1,20 +1,23 @@
-// AdBlock (lado de la extensión). El bloqueador en sí (src/adblock/vaft.js) se registra desde
-// background.js en el mundo MAIN de la página. Aquí solo está lo que necesita permisos de extensión:
-//  · contar las pausas publicitarias que el bloqueador detecta (aviso por window.postMessage, mismo origen),
-//  · ocultar los avisos del bloqueador si el usuario lo pide.
+// AdBlock (lado de la extensión). El bloqueador en sí (src/adblock/) se registra desde background.js
+// en el mundo MAIN de la página. Aquí solo se cuentan las pausas publicitarias que detecta: avisa con
+// window.postMessage al empezar y al terminar cada una (misma página, sin red).
 (() => {
   "use strict";
   const TP = (globalThis.TwitchPro = globalThis.TwitchPro || {});
-  const HIDE_CLASS = "twitchpro-hide-notices";
   let running = false;
+  const SAME_BREAK_MS = 45000;   // si el bloqueo se corta y vuelve enseguida, es la misma pausa
+  let inBreak = false;
+  let endedAt = -Infinity;
 
   function onMessage(e) {
-    if (e.source !== window || e.origin !== location.origin) return;
-    const d = e.data;
-    if (d && d.twitchPro === "adbreak") {
-      if (!TP.alive()) return TP.shutdown?.();
-      TP.bump("adBreaks");
-    }
+    if (e.source !== window || e.origin !== location.origin || e.data?.type !== "adState") return;
+    const blocking = e.data.value === true;
+    if (blocking === inBreak) return;
+    inBreak = blocking;
+    if (!blocking) { endedAt = Date.now(); return; }
+    if (Date.now() - endedAt < SAME_BREAK_MS) return;
+    if (!TP.alive()) return TP.shutdown?.();
+    TP.bump("adBreaks");
   }
 
   TP.adblockBridge = {
@@ -27,10 +30,8 @@
     stop() {
       if (!running) return;
       running = false;
+      inBreak = false;
       window.removeEventListener("message", onMessage);
-    },
-    setHideNotices(hide) {
-      document.documentElement.classList.toggle(HIDE_CLASS, !!hide);
     },
   };
 })();

@@ -20,9 +20,6 @@
   "optViewers": {
     "message": "Espectadores en modo teatro"
   },
-  "optHideNotices": {
-    "message": "Ocultar avisos del bloqueador"
-  },
   "reloadHint": {
     "message": "Recarga las pestañas de Twitch para aplicarlo."
   },

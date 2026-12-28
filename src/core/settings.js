@@ -10,7 +10,6 @@
     enabled: true,          // reclamación automática de puntos (nombre original de la 1.x)
     adblockEnabled: true,   // bloqueador de anuncios
     viewersEnabled: true,   // espectadores en modo teatro
-    hideNotices: false,     // ocultar los avisos del bloqueador
     claims: 0,              // cofres reclamados
     lastClaim: null,        // marca de tiempo del último cofre
     adBreaks: 0,            // pausas publicitarias detectadas por el bloqueador

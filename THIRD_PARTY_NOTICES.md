@@ -4,11 +4,10 @@ El código propio de Twitch Pro es MIT © 2026 Dreex ([LICENSE](LICENSE)).
 
 | Componente | Archivo | Licencia | Origen |
 |------------|---------|----------|--------|
-| **TwitchAdSolutions — vaft** 68.5.141 (bloqueador de anuncios) | `src/adblock/vaft.js` (generado), `tools/upstream/vaft.upstream.user.js` (original) | MIT © 2020-present TwitchAdSolutions Contributors — [texto](src/adblock/LICENSE-TwitchAdSolutions) | <https://github.com/ryanbr/TwitchAdSolutions> |
+| **Purple AdBlock** 2.11.0 (bloqueador de anuncios) | `src/adblock/purple.js` (compilado sin cambios en su código) | Apache-2.0 © 2021-present Arthur Bolsoni — [licencia](src/adblock/LICENSE-Purple), [aviso](src/adblock/NOTICE-Purple) | <https://github.com/arthurbolsoni/Purple-adblock> |
 
-Línea de autoría del bloqueador: [pixeltris/TwitchAdSolutions](https://github.com/pixeltris/TwitchAdSolutions)
-(archivado) → [ryanbr/TwitchAdSolutions](https://github.com/ryanbr/TwitchAdSolutions), con ideas de
-[cleanlock/VideoAdBlockForTwitch](https://github.com/cleanlock/VideoAdBlockForTwitch#credits) y de otros
-colaboradores citados en esos repositorios. Los cambios aplicados están en `src/adblock/PATCHES.md`.
+Purple AdBlock incluye a su vez `m3u8-parser` (Brightcove, Apache-2.0) y código MIT de TwitchAdSolutions,
+`@videojs/vhs-utils`, `global` y `@babel/runtime`. Sus avisos completos están en
+[THIRD-PARTY-Purple.md](src/adblock/THIRD-PARTY-Purple.md).
 
 No se usan bibliotecas, frameworks ni dependencias adicionales.

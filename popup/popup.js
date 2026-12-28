@@ -10,13 +10,11 @@ for (const el of document.querySelectorAll("[data-i18n]")) {
 $("version").textContent = "v" + chrome.runtime.getManifest().version;
 $("adStat").title = chrome.i18n.getMessage("statAdBreaksHint");
 
-const TOGGLES = ["enabled", "adblockEnabled", "viewersEnabled", "hideNotices"];
+const TOGGLES = ["enabled", "adblockEnabled", "viewersEnabled"];
 let adblockAtOpen = null;   // estado del bloqueador al abrir: si cambia, hay que recargar Twitch
 
 function render(d) {
   for (const k of TOGGLES) $(k).checked = d[k];
-  $("hideNotices").closest(".row").classList.toggle("off", !d.adblockEnabled);
-  $("hideNotices").disabled = !d.adblockEnabled;
   $("claims").textContent = d.claims;
   $("adBreaks").textContent = d.adBreaks;
   if (adblockAtOpen === null) adblockAtOpen = d.adblockEnabled;

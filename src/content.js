@@ -19,14 +19,12 @@
       const mod = getModule();
       if (values[key]) mod.start(); else mod.stop();
     }
-    if ("hideNotices" in values) TP.adblockBridge.setHideNotices(values.hideNotices);
   }
 
   // Si la extensión se recarga, este script queda huérfano: se detiene todo.
   TP.shutdown = () => {
     unwatch?.(); unwatch = null;
     for (const getModule of Object.values(MODULES)) getModule().stop();
-    TP.adblockBridge.setHideNotices(false);
     console.debug("[Twitch Pro] Extensión recargada; este script se detiene (la nueva instancia toma el relevo).");
   };
 

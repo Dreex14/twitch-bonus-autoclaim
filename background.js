@@ -19,7 +19,7 @@ async function reconcileAdblock({ force = false } = {}) {
   if (adblockEnabled && (force || !registered.length)) {
     await chrome.scripting.registerContentScripts([{
       id: AD_SCRIPT_ID,
-      js: ["src/adblock/vaft.js"],
+      js: ["src/adblock/purple.js", "src/adblock/config.js"],
       matches: [TWITCH_MATCH],
       runAt: "document_start",
       world: "MAIN",

@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.1.0
+- **Nuevo motor del bloqueador:** Purple AdBlock 2.11.0 (Apache-2.0) sustituye a vaft, que podía dejar el directo
+  congelado casi 30 s cuando todas las copias llevaban anuncio. Comparativa y límites en [ADBLOCK.md](ADBLOCK.md).
+- El módulo del bloqueador pasa de 490 KB a 284 KB y se compila desde código fuente legible.
+- **Auto Claim:** el contador solo suma si el cofre desaparece tras pulsarlo.
+- Una pausa publicitaria interrumpida un momento ya no se cuenta dos veces.
+- Se retira «Ocultar avisos del bloqueador»: el nuevo motor no muestra avisos.
+- Permisos sin cambios; se conservan ajustes y contadores.
+
 ## 2.0.0 — Twitch Pro
 La extensión «Twitch Bonus Autoclaim» pasa a llamarse **Twitch Pro** y se organiza en módulos.
 

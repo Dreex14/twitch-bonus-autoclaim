@@ -7,6 +7,7 @@
   const CHECK_INTERVAL_MS = 5000;   // comprobación de respaldo
   const MIN_DELAY_MS = 800;         // retardo aleatorio antes de pulsar
   const MAX_DELAY_MS = 2500;
+  const CONFIRM_MS = 3000;          // margen para que Twitch retire el cofre tras pulsar
   const LOG = (...a) => console.debug("[Twitch Pro · Auto Claim]", ...a);
 
   // aria-label del botón en distintos idiomas de Twitch
@@ -45,15 +46,20 @@
     pending = true;
     const delay = MIN_DELAY_MS + Math.random() * (MAX_DELAY_MS - MIN_DELAY_MS);
     delayId = setTimeout(() => {
-      pending = false;
       delayId = null;
-      if (!running) return;
       if (!TP.alive()) return TP.shutdown?.();
       const again = findBonusButton();
-      if (!again || !again.isConnected) return;
+      if (!again || !again.isConnected) { pending = false; return; }
       again.click();
-      LOG("Cofre reclamado");
-      TP.bump("claims", { lastClaim: Date.now() });
+      // Solo cuenta si el cofre desaparece de verdad; si sigue ahí, se reintenta sin sumar.
+      delayId = setTimeout(() => {
+        pending = false;
+        delayId = null;
+        if (!TP.alive()) return TP.shutdown?.();
+        if (again.isConnected && findBonusButton() === again) return LOG("El cofre sigue ahí; se reintentará");
+        LOG("Cofre reclamado");
+        TP.bump("claims", { lastClaim: Date.now() });
+      }, CONFIRM_MS);
     }, delay);
   }
 

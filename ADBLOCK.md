@@ -1,65 +1,60 @@
 # Bloqueador de anuncios — cómo funciona, límites y mantenimiento
 
 ## Qué es
-Un módulo independiente (`src/adblock/vaft.js`) derivado de **vaft** de
-[TwitchAdSolutions](https://github.com/ryanbr/TwitchAdSolutions) (MIT). Se registra desde `background.js` como
-content script en el mundo `MAIN` de `www.twitch.tv` en `document_start`, para enganchar el `Worker` del
-reproductor antes de que arranque. Con el interruptor apagado **no se registra** y no se ejecuta nada.
+Un módulo independiente: `src/adblock/purple.js`, compilado sin cambios desde el código fuente de
+[Purple AdBlock](https://github.com/arthurbolsoni/Purple-adblock) 2.11.0 (Apache-2.0), más `src/adblock/config.js`
+con los ajustes de Twitch Pro. `background.js` lo registra en el mundo `MAIN` de `www.twitch.tv` en `document_start`.
+Con el interruptor apagado **no se registra** y no se ejecuta nada.
 
-Qué hace, a grandes rasgos: cuando la lista de reproducción de Twitch marca un anuncio, el módulo pide a Twitch
-la misma emisión con otros «tipos de reproductor» (`site`, `popout`, `mobile_web`…) y, si alguno llega limpio, el
-reproductor lo usa durante la pausa. Si ninguno llega limpio, retira los segmentos de anuncio y, como último
-recurso, recarga el reproductor. Después restaura la calidad que tenías.
+Twitch mete los anuncios dentro de la propia lista de vídeo. Cuando aparece uno, el módulo:
+1. Pide a Twitch la misma emisión con otros tipos de reproductor y usa la primera copia sin anuncio.
+2. Si todas lo llevan, reproduce la **grabación en curso del propio canal** (va unos segundos por detrás).
+3. Si el canal no guarda sus directos, sustituye el anuncio por segmentos vacíos hasta que termina.
+4. Al acabar la pausa, vuelve al directo.
 
-## Por qué vaft y no otro
-Investigado el 2026-12-16:
+## Por qué se cambió vaft (2.0.0) por Purple (2.1.0)
+Pruebas del 2026-12-28 en Brave 159, sin sesión iniciada:
 
-| Solución | Estado | Licencia | Decisión |
-|----------|--------|----------|----------|
-| `pixeltris/TwitchAdSolutions` | **Archivado** (último cambio 2026-03) | MIT | Origen; ya no se mantiene. |
-| `ryanbr/TwitchAdSolutions` | Commits a diario, 13 incidencias abiertas | MIT | **Elegido** (vaft 68.5.141). |
-| `Helli24/TwitchAdSolutions` | Activo, 3 incidencias | MIT | Descartado: incluye comprobación de actualizaciones contra `raw.githubusercontent.com`; mismo núcleo. |
-| `xBandaku/TwitchAdSolutions` | Activo | MIT | Descartado: base vaft más antigua (68.5.57) y panel de ajustes extra. |
-| `cleanlock/VideoAdBlockForTwitch` | Activo | GPL-3.0 | Descartado: GPL-3.0 (incompatible con reutilizarlo bajo MIT) y, según sus commits, incluye un componente de servidor que no se ha auditado. |
-| `video-swap-new` | Activo | MIT | Descartado: el propio README lo desaconseja frente a vaft. |
-| TTV LOL PRO y similares | — | — | Descartado: **redirigen el vídeo por proxies de terceros**, lo que el proyecto prohíbe. |
+**Pausa simulada** de 30 s sobre Twitch real, con el anuncio en todas las copias del directo:
 
-Se auditó el código elegido: los únicos dominios a los que apunta son `gql.twitch.tv` y `usher.ttvnw.net` (y las
-URL de lista de reproducción de Twitch); no hay `sendBeacon`, `importScripts` externos ni analíticas. Los parches
-de endurecimiento están en [`src/adblock/PATCHES.md`](src/adblock/PATCHES.md).
+| Bloqueador | Resultado |
+|------------|-----------|
+| vaft 68.5.141 (Twitch Pro 2.0.0) | Congelado 26–29 s en 4 de 4 pruebas |
+| vaft de ryanbr, versión más reciente | Congelado 25 s (1 prueba) |
+| AdParry 1.2.4 | Sin parón, pero se ve el anuncio (1 prueba) |
+| Purple 2.11.0 | Sin parón ni anuncio en 3 de 4; congelado 28 s en un canal sin grabación |
+
+**Pausa real** (un canal, una sola muestra, los tres a la vez): sin bloqueador, 36 s de anuncio; con la 2.0.0, 38 s en
+negro; con la 2.1.0, el directo arrancó en 4 s sin anuncio.
+
+Otras opciones descartadas: AdParry y cleanlock/VideoAdBlockForTwitch (GPL-3.0, obligaría a cambiar la licencia del
+proyecto), el fork de Helli24 (consulta actualizaciones en GitHub) y TTV LOL PRO (proxies de terceros).
 
 ## Peticiones adicionales que hace (todas a Twitch)
-Son además de las que ya hace Twitch por su cuenta, y solo durante una pausa publicitaria:
+1. **`https://gql.twitch.tv/gql`** — permisos de reproducción (`PlaybackAccessToken`) de las copias de respaldo y consulta
+   de si el canal está grabando. Contienen el nombre del canal, el `Client-ID` público de la web y las cabeceras de
+   sesión que Twitch ya envía (`Authorization`, `Client-Integrity`, identificador de dispositivo).
+2. **`https://usher.ttvnw.net/…`** — la lista maestra de cada copia.
+3. **Listas y segmentos de vídeo** en los servidores que indica Twitch.
 
-1. **`https://gql.twitch.tv/gql`** — `PlaybackAccessToken` para la misma emisión con otro `playerType`/plataforma.
-   Contiene: el nombre del canal, el `playerType`, el `Client-ID` público de la web de Twitch, `X-Device-Id` y, si
-   las hay, las cabeceras `Authorization`/`Client-Integrity`/`Client-Session-Id` **copiadas de las peticiones que
-   Twitch ya envía**. Con `BackupTokensSignedOut` (activo por defecto) los tokens de respaldo se piden sin tu
-   sesión. Necesaria para conseguir un flujo alternativo sin anuncios.
-2. **`https://usher.ttvnw.net/…`** — la lista maestra `.m3u8` con ese token. Necesaria para obtener el flujo.
-3. **Listas `.m3u8` de medios (`*.ttvnw.net`)** — para comprobar si el flujo de respaldo está limpio.
-4. **Un segmento de anuncio (`*.ttvnw.net`)** por lista, en pre-rolls, para que Twitch lo vea «descargado».
-
-Nada va a servidores del proyecto ni de terceros. Los parches P2–P4 lo hacen cumplir por código.
+Parte de los permisos se pide al abrir un canal, antes de que haya anuncios. No hay telemetría, proxies ni código remoto.
+El registro de diagnóstico de Purple y la conservación de sesiones por canal están **desactivados** en `config.js`.
 
 ## Límites conocidos (sin promesas infalibles)
-- **Es una carrera con Twitch.** Funciona hoy, puede dejar de funcionar mañana sin que cambie nada en la extensión.
-- Aun funcionando, pueden colarse anuncios o pausas breves (pantalla en negro, círculo de carga, bajada
-  temporal de calidad o recarga del reproductor); el repositorio original lo documenta en sus incidencias.
-- Activar o desactivar el bloqueador solo se aplica **al recargar la pestaña** (debe engancharse antes de que
-  exista el reproductor). El resto de interruptores se aplican al instante.
-- El contador «Pausas detectadas» cuenta las pausas que el bloqueador **detectó y gestionó**; no demuestra que no
-  llegara ningún anuncio a verse. Por eso no se llama «evitadas».
-- Solo `www.twitch.tv`. No cubre reproductores incrustados en otras webs, ni `m.twitch.tv`.
-- Anuncios del lado del cliente en repeticiones (VOD) o en la web de otros: fuera de alcance.
-- Si falla el método, el diseño original prioriza que el directo siga: retira segmentos o recarga el reproductor.
+- **Es una carrera con Twitch.** Puede dejar de funcionar sin que cambie nada en la extensión.
+- Si todas las copias llevan anuncio y el canal no guarda sus directos, la imagen se detiene hasta que acaba la pausa.
+- La calidad puede bajar unos segundos al empezar y al terminar una pausa.
+- Abre muchas sesiones por pausa (unas 20 en las pruebas). Otros proyectos describen que Twitch sirve más anuncios a las
+  conexiones que abren demasiadas; no se ha comprobado aquí.
+- **No uses dos bloqueadores de Twitch a la vez.** En Brave, la lista «Experimental ad blocker» de `brave://adblock`
+  activa uno propio: déjala desactivada.
+- Activar o desactivar el bloqueador se aplica **al recargar la pestaña**.
+- «Pausas detectadas» cuenta las pausas gestionadas; no demuestra que no se viera ningún anuncio.
+- Solo `www.twitch.tv`.
 
-## Cómo actualizarlo si Twitch cambia sus anuncios
-1. Mira si hay una versión nueva en <https://github.com/ryanbr/TwitchAdSolutions/blob/master/vaft/vaft.user.js>
-   (y sus incidencias). **Lee el cambio antes de usarlo**: se ejecuta dentro de la página de Twitch.
-2. Sustituye `tools/upstream/vaft.upstream.user.js` por la nueva versión.
-3. `node tools/update-vaft.mjs` — si un parche no encuentra su anclaje, ajústalo en el script.
-4. Recarga la extensión en `chrome://extensions` y prueba en un directo. Actualiza la versión citada en
-   `src/adblock/PATCHES.md`, `THIRD_PARTY_NOTICES.md` y `CHANGELOG.md`.
-
-El resto de la extensión no se toca.
+## Cómo actualizarlo
+1. Clona Purple AdBlock fuera de este repositorio y **revisa los cambios**: es código que se ejecuta en la página.
+2. En una carpeta temporal: `npm install --ignore-scripts esbuild m3u8-parser@7.1.0`
+3. `node tools/update-adblock.mjs <carpeta de Purple> <carpeta temporal>`
+4. Recarga la extensión, pruébala en un directo y actualiza la versión citada aquí, en `THIRD_PARTY_NOTICES.md` y en
+   `CHANGELOG.md`.

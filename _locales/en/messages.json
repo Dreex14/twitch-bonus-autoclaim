@@ -20,9 +20,6 @@
   "optViewers": {
     "message": "Viewers in theatre mode"
   },
-  "optHideNotices": {
-    "message": "Hide blocker notices"
-  },
   "reloadHint": {
     "message": "Reload Twitch tabs to apply."
   },
