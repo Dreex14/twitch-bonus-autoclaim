@@ -10,6 +10,7 @@
     enabled: () => TP.autoclaim,
     adblockEnabled: () => TP.adblockBridge,
     viewersEnabled: () => TP.viewers,
+    vodEmotes: () => TP.vodEmotes,
   };
   let unwatch = null;
 

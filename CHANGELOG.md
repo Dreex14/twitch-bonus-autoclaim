@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.2.0
+- **Emotes de 7TV en el chat de los VODs** (opcional, desactivado por defecto): globales y del canal. No actúa en directos.
+  Mientras está activado consulta a 7TV; ver [PRIVACY.md](PRIVACY.md).
+- El popup y la descripción ya no dicen «solo local», porque esta opción usa un servicio externo.
+- Permisos sin cambios.
+
 ## 2.1.0
 - **Nuevo motor del bloqueador:** Purple AdBlock 2.11.0 (Apache-2.0) sustituye a vaft, que podía dejar el directo
   congelado casi 30 s cuando todas las copias llevaban anuncio. Comparativa y límites en [ADBLOCK.md](ADBLOCK.md).

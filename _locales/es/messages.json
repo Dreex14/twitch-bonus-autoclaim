@@ -3,7 +3,7 @@
     "message": "Twitch Pro"
   },
   "extDescription": {
-    "message": "Reclama puntos de canal, bloquea anuncios y muestra los espectadores en modo teatro. Todo local: sin telemetría ni servidores externos."
+    "message": "Reclama puntos de canal, bloquea anuncios, muestra los espectadores en modo teatro y los emotes de 7TV en los VODs. Sin telemetría."
   },
   "actionTitle": {
     "message": "Twitch Pro"
@@ -19,6 +19,9 @@
   },
   "optViewers": {
     "message": "Espectadores en modo teatro"
+  },
+  "optVodEmotes": {
+    "message": "Emotes de 7TV en VODs"
   },
   "reloadHint": {
     "message": "Recarga las pestañas de Twitch para aplicarlo."
@@ -36,7 +39,7 @@
     "message": "Pausas publicitarias que el bloqueador detectó y gestionó. No garantiza que ningún anuncio llegara a verse."
   },
   "privacy": {
-    "message": "Solo local · sin telemetría"
+    "message": "Sin telemetría"
   },
   "resetCounters": {
     "message": "Reiniciar"

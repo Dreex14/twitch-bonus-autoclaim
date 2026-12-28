@@ -10,7 +10,7 @@ for (const el of document.querySelectorAll("[data-i18n]")) {
 $("version").textContent = "v" + chrome.runtime.getManifest().version;
 $("adStat").title = chrome.i18n.getMessage("statAdBreaksHint");
 
-const TOGGLES = ["enabled", "adblockEnabled", "viewersEnabled"];
+const TOGGLES = ["enabled", "adblockEnabled", "viewersEnabled", "vodEmotes"];
 let adblockAtOpen = null;   // estado del bloqueador al abrir: si cambia, hay que recargar Twitch
 
 function render(d) {

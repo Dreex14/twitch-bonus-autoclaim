@@ -10,4 +10,7 @@ Purple AdBlock incluye a su vez `m3u8-parser` (Brightcove, Apache-2.0) y código
 `@videojs/vhs-utils`, `global` y `@babel/runtime`. Sus avisos completos están en
 [THIRD-PARTY-Purple.md](src/adblock/THIRD-PARTY-Purple.md).
 
+Los emotes de los VODs se obtienen de la API pública de [7TV](https://7tv.app). No se incluye código suyo, y los emotes
+pertenecen a sus autores. Twitch Pro no está afiliado a 7TV.
+
 No se usan bibliotecas, frameworks ni dependencias adicionales.

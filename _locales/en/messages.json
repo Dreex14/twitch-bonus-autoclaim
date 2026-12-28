@@ -3,7 +3,7 @@
     "message": "Twitch Pro"
   },
   "extDescription": {
-    "message": "Less noise. More Twitch. Auto-claims channel points, blocks ads and shows viewers in theatre mode. Local only: no telemetry, no external servers."
+    "message": "Less noise. More Twitch. Auto-claims channel points, blocks ads, shows viewers in theatre mode and 7TV emotes in VODs. No telemetry."
   },
   "actionTitle": {
     "message": "Twitch Pro"
@@ -19,6 +19,9 @@
   },
   "optViewers": {
     "message": "Viewers in theatre mode"
+  },
+  "optVodEmotes": {
+    "message": "7TV emotes in VODs"
   },
   "reloadHint": {
     "message": "Reload Twitch tabs to apply."
@@ -36,7 +39,7 @@
     "message": "Ad breaks the blocker detected and handled. It does not prove that no ad reached the screen."
   },
   "privacy": {
-    "message": "Local only · no telemetry"
+    "message": "No telemetry"
   },
   "resetCounters": {
     "message": "Reset"

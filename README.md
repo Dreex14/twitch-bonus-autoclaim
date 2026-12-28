@@ -21,12 +21,13 @@ Each one can be switched on/off independently from the popup.
 - **Auto-claim points** — clicks the channel points chest for you (random 0.8–2.5 s delay). Works in background tabs.
 - **Ad blocker** — module based on [Purple AdBlock](https://github.com/arthurbolsoni/Purple-adblock), see [ADBLOCK.md](ADBLOCK.md). **No proxies, VPN or third-party servers.** Not infallible: Twitch changes its ads often.
 - **Viewers in theatre mode** — the viewer count Twitch already has on the page, overlaid at the top-right of the player; hidden outside theatre mode or if the original is not available.
+- **7TV emotes in VODs** (off by default) — channel and global [7TV](https://7tv.app) emotes in VOD chat. Contacts 7TV while enabled; does nothing on live streams.
 - Counters for claimed chests and ad breaks detected, all stored locally. English / Spanish UI.
 - No dependencies, frameworks or build step.
 
 ## Privacy
 No telemetry, analytics, remote code or own servers. Permissions: `storage`, `scripting` and `https://www.twitch.tv/*` only. Channel history is not stored.
-**Heads-up:** the ad blocker makes extra requests, **only to Twitch** (`gql.twitch.tv`, `usher.ttvnw.net`, Twitch video servers), when opening a channel and during ad breaks. Details in [PRIVACY.md](PRIVACY.md) and [ADBLOCK.md](ADBLOCK.md).
+**Heads-up:** the ad blocker makes extra requests, **only to Twitch** (`gql.twitch.tv`, `usher.ttvnw.net`, Twitch video servers), when opening a channel and during ad breaks. The optional 7TV emotes contact `7tv.io` and `cdn.7tv.app`. Details in [PRIVACY.md](PRIVACY.md) and [ADBLOCK.md](ADBLOCK.md).
 
 ## Install
 1. Download or clone this repository and keep the folder somewhere permanent (Chrome derives the extension ID from its path).
@@ -66,12 +67,13 @@ Cada una se activa o desactiva por separado desde el popup.
 - **Reclamar puntos** — pulsa el cofre de puntos de canal por ti (espera aleatoria de 0,8–2,5 s). Funciona en pestañas en segundo plano.
 - **Bloqueador de anuncios** — módulo basado en [Purple AdBlock](https://github.com/arthurbolsoni/Purple-adblock); ver [ADBLOCK.md](ADBLOCK.md). **Sin proxies, VPN ni servidores de terceros.** No es infalible: Twitch cambia sus anuncios con frecuencia.
 - **Espectadores en modo teatro** — el contador que Twitch ya tiene en la página, superpuesto arriba a la derecha del reproductor; se oculta fuera del modo teatro o si el original no está disponible.
+- **Emotes de 7TV en VODs** (desactivado por defecto) — emotes globales y del canal de [7TV](https://7tv.app) en el chat de los VODs. Consulta a 7TV mientras está activado; en directos no hace nada.
 - Contadores de cofres reclamados y de pausas publicitarias detectadas, guardados en local. Interfaz en español / inglés.
 - Sin dependencias, frameworks ni paso de compilación.
 
 ### Privacidad
 Sin telemetría, analíticas, código remoto ni servidores propios. Permisos: `storage`, `scripting` y solo `https://www.twitch.tv/*`. No se guarda el historial de canales.
-**Ojo:** el bloqueador hace peticiones adicionales, **solo a Twitch** (`gql.twitch.tv`, `usher.ttvnw.net`, servidores de vídeo de Twitch), al abrir un canal y durante las pausas publicitarias. Detalle en [PRIVACY.md](PRIVACY.md) y [ADBLOCK.md](ADBLOCK.md).
+**Ojo:** el bloqueador hace peticiones adicionales, **solo a Twitch** (`gql.twitch.tv`, `usher.ttvnw.net`, servidores de vídeo de Twitch), al abrir un canal y durante las pausas publicitarias. Los emotes de 7TV, opcionales, consultan `7tv.io` y `cdn.7tv.app`. Detalle en [PRIVACY.md](PRIVACY.md) y [ADBLOCK.md](ADBLOCK.md).
 
 ### Instalación
 1. Descarga o clona este repositorio y deja la carpeta en un sitio fijo (Chrome deriva el ID de la extensión de su ruta).

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "__MSG_extName__",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "__MSG_extDescription__",
   "default_locale": "en",
   "minimum_chrome_version": "111",
@@ -24,6 +24,7 @@
         "src/core/dom.js",
         "src/modules/autoclaim.js",
         "src/modules/viewers.js",
+        "src/modules/vod-emotes.js",
         "src/modules/adblock-bridge.js",
         "src/content.js"
       ],

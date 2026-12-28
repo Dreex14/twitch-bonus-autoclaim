@@ -18,3 +18,8 @@
 #twitchpro-viewers[hidden] { display: none; }
 #twitchpro-viewers .tp-icon { display: inline-flex; }
 #twitchpro-viewers svg { display: block; }
+
+/* Emotes de 7TV en el chat de los VODs. */
+.text-fragment[data-twitchpro-7tv] { display: none; }
+.twitchpro-7tv-emote { display: inline-grid; align-items: center; justify-items: center; vertical-align: middle; margin: -5px 0; }
+.twitchpro-7tv-emote img { grid-area: 1 / 1; height: 28px; width: auto; }
